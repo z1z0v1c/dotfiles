@@ -20,6 +20,15 @@ if [ ! -f "$HOME/.oh-my-bash/oh-my-bash.sh" ]; then
         "$HOME/.oh-my-bash"
 fi
 
+# Install Gruvbox for Vim
+if [ ! -d "$HOME/.vim/pack/plugins/start/gruvbox" ]; then
+    echo "Installing Gruvbox..."
+    mkdir -p "$HOME/.vim/pack/plugins/start"
+
+    git clone https://github.com/morhetz/gruvbox.git \
+        "$HOME/.vim/pack/plugins/start/gruvbox"
+fi
+
 # Create configuration directory
 mkdir -p "$HOME/.config"
 
