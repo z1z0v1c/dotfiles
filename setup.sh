@@ -20,14 +20,28 @@ if [ ! -f "$HOME/.oh-my-bash/oh-my-bash.sh" ]; then
         "$HOME/.oh-my-bash"
 fi
 
-# Install Gruvbox for Vim
-if [ ! -d "$HOME/.vim/pack/plugins/start/gruvbox" ]; then
-    echo "Installing Gruvbox..."
-    mkdir -p "$HOME/.vim/pack/plugins/start"
+# Install Vim plugins
+VIM_PLUGIN_DIR="$HOME/.vim/pack/plugins/start"
 
-    git clone https://github.com/morhetz/gruvbox.git \
-        "$HOME/.vim/pack/plugins/start/gruvbox"
-fi
+mkdir -p "$VIM_PLUGIN_DIR"
+
+install_plugin() {
+    local repo="$1"
+    local name="$2"
+
+    if [ ! -d "$VIM_PLUGIN_DIR/$name" ]; then
+        echo "Installing $name..."
+        git clone "$repo" "$VIM_PLUGIN_DIR/$name"
+    fi
+}
+
+install_plugin \
+    https://github.com/morhetz/gruvbox.git \
+    gruvbox
+
+install_plugin \
+    https://github.com/preservim/nerdtree.git \
+    nerdtree
 
 # Create configuration directory
 mkdir -p "$HOME/.config"
