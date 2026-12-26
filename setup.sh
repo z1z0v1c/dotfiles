@@ -1,6 +1,7 @@
 #!/bin/bash
 
-set -e
+# Exit on error
+set -eu
 
 DOTFILES_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
@@ -19,6 +20,17 @@ if [ ! -f "$HOME/.oh-my-bash/oh-my-bash.sh" ]; then
     git clone https://github.com/ohmybash/oh-my-bash.git \
         "$HOME/.oh-my-bash"
 fi
+
+# Install vim-plug
+echo "Installing vim-plug..."
+
+mkdir -p "$HOME/.vim/autoload"
+
+if [[ ! -f "$HOME/.vim/autoload/plug.vim" ]]; then
+    curl -fLo "$HOME/.vim/autoload/plug.vim" --create-dirs \
+        https://raw.githubusercontent.com/junegunn/vim-plug/master/plug.vim
+fi
+
 
 # Install Vim plugins
 VIM_PLUGIN_DIR="$HOME/.vim/pack/plugins/start"
