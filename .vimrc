@@ -28,7 +28,20 @@ call plug#end() " Initialize plgin system
 
 inoremap <C-j> <ESC> " Remap escape for insert mode
 
-colorscheme gruvbox " Set color scheme
+" Random colorscheme
+let g:colorschemes = [
+    \ 'catppuccin',
+    \ 'desert',
+    \ 'habamax',
+    \ 'lunaperche',
+    \ 'novum',
+    \ 'slate',
+    \ 'sorbet'
+    \ ]
+
+let g:random_colorscheme = g:colorschemes[localtime() % len(g:colorschemes)]
+
+execute 'colorscheme ' . g:random_colorscheme
 
 let mapleader = "," " Set comma as the leader key
 
@@ -91,4 +104,3 @@ autocmd BufWinEnter * if &buftype != 'quickfix' && getcmdwintype() == '' | silen
 
 " Mirror the NERDTree before showing it. This makes it the same on all tabs.
 nnoremap <C-n> :NERDTreeMirror<CR>:NERDTreeFocus<CR>
-
